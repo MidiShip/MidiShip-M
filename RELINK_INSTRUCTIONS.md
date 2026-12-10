@@ -1,89 +1,62 @@
-# Relinking Instructions
+# Relinking MidiShip-M firmware (LGPL)
 
-This project uses the **ESP32 Arduino Core** and **WebSocketsServer** libraries, which are distributed under the **GNU Lesser General Public License (LGPL-2.1)**. To comply with the LGPL, we provide the **object files** of our application so you can recompile and relink the firmware with your own modified versions of these libraries.
+The firmware uses libraries under the GNU LGPL (for example **arduinoWebSockets**). To let you
+replace or modify them, the application itself is supplied as a compiled object file `main.cpp.o`.
+You can link it with your own versions of the LGPL libraries and get a working firmware image.
 
-## What you need
+## Build environment used for v1.5
 
-- **ESP32 toolchain** (ESP-IDF or PlatformIO)
-- **Source code** of the LGPL libraries:
-  - [ESP32 Arduino Core](https://github.com/espressif/arduino-esp32) (LGPL-2.1)
-  - [WebSocketsServer (arduinoWebSockets)](https://github.com/Links2004/arduinoWebSockets) (LGPL-2.1)
-- **Object files** from this repository (provided in the `objects/` folder)
-- **esptool.py** to flash the final firmware
+| Component | Version |
+|---|---|
+| PlatformIO platform | espressif32 (pioarduino) 55.3.31 |
+| Arduino core for ESP32 | 3.3.1 (ESP-IDF 5.5) |
+| Toolchain | xtensa-esp-elf 14.2.0+20241119 |
+| Board | esp32-s3-devkitc-1 (ESP32-S3, 8 MB flash) |
+
+Libraries (in `lib/`): ADS1115, ArduinoJson 7.4.3, EncButton 3.7.4, GyverIO 1.3.14, GyverOLED 1.6.4,
+MIDIUSB_ESP32 0.0.1, WebSockets 2.7.2, arduino_midi_library 5.0.2.
 
 ## Steps
 
-### 1. Get the source code of the LGPL libraries
+1. Install PlatformIO with the platform and Arduino core versions above.
+2. Create a project folder with this layout:
 
-```bash
-git clone https://github.com/espressif/arduino-esp32.git
-git clone https://github.com/Links2004/arduinoWebSockets.git
+   ```
+   platformio.ini
+   lib/        ← the libraries listed above (original or your modified versions)
+   obj/main.cpp.o
+   src/libs.cpp
+   ```
 
-2. Modify the libraries (if needed)
+3. `platformio.ini`:
 
-Make your changes to the library source code as you wish.
-3. Compile the libraries
+   ```ini
+   [env:esp32-s3-devkitc-1]
+   platform = espressif32
+   board = esp32-s3-devkitc-1
+   framework = arduino
+   build_flags = -Wl,${PROJECT_DIR}/obj/main.cpp.o
+   ```
 
-Using PlatformIO or ESP-IDF, compile the libraries to produce static .a files.
+4. `src/libs.cpp` only pulls the libraries into the build (the application code is in `main.cpp.o`):
 
-Example with PlatformIO (assuming you have a project that uses these libraries):
-bash
+   ```cpp
+   #include <Arduino.h>
+   #include <Wire.h>
+   #include <WiFi.h>
+   #include <WebServer.h>
+   #include <Update.h>
+   #include <Preferences.h>
+   #include <ArduinoJson.h>
+   #include <WebSocketsServer.h>
+   #include <ADS1115.h>
+   #include <EncButton.h>
+   #include <GyverOLED.h>
+   #include <MIDIUSB_ESP32.h>
+   ```
 
-cd arduino-esp32
-pio run
+5. Run `pio run`. The result is `.pio/build/esp32-s3-devkitc-1/firmware.bin`; upload it through
+   the web interface (**Firmware Update**) or with `pio run -t upload`.
 
-The compiled library file will be located at:
-text
-
-.pio/build/your_board/libFrameworkArduino.a
-
-For WebSockets, you'll get libWebSockets.a or similar (depending on your build setup).
-
-If you are using ESP-IDF, compile the libraries as components to produce .a files in the build/ directory.
-4. Link with the provided object files
-
-We provide the object files of our application (all .o and .a files except those belonging to the LGPL libraries). Use the linker to combine them with your modified libraries.
-
-Example command (adjust paths to your system):
-bash
-
-# Assuming you have the object files in ./objects/
-ld -r -o combined.o \
-    ./objects/*.o \
-    /path/to/libFrameworkArduino.a \
-    /path/to/libWebSockets.a \
-    -T /path/to/esp32.ld \
-    -L /path/to/esp32/lib
-
-Alternative with PlatformIO:
-
-If you use PlatformIO, you can place your object files into the lib/ folder of a new project, add the modified LGPL libraries as dependencies, and let PlatformIO link everything automatically. Then you can build the project normally.
-5. Convert to final firmware binary
-
-Use esptool.py to convert the linked object file to a .bin:
-bash
-
-esptool.py --chip esp32s3 elf2image combined.o -o firmware.bin
-
-Or, if you used PlatformIO, the build process will produce firmware.bin directly.
-6. Flash the new firmware
-bash
-
-esptool.py --chip esp32s3 --port /dev/ttyUSB0 write_flash 0x10000 firmware.bin
-
-(Replace /dev/ttyUSB0 with your actual serial port.)
-Notes
-
-    The exact commands depend on your build environment. Adjust paths and toolchain accordingly.
-
-    If you use PlatformIO, you can also place your object files into the lib/ folder and let PlatformIO link everything automatically.
-
-    For more details, refer to the official ESP-IDF documentation.
-
-    The provided object files were built for ESP32-S3. For other chips, you may need to rebuild them.
-
-Licenses
-
-    Our application code is distributed under the MIT License (see LICENSE).
-
-    The LGPL libraries remain under their respective licenses (LGPL-2.1).
+Modified libraries must keep their public API (headers) compatible with the versions above.
+If the link reports missing symbols from a library, add that library's header to `src/libs.cpp`.
