@@ -22,6 +22,7 @@ The DAW protocol (HUI or MCU) is detected automatically.
 - **USB‑C MIDI class‑compliant** – plug‑and‑play on macOS, Windows, Linux.
 - **Built‑in Wi‑Fi & Web Interface** – configure presets and system options from any browser, run calibration, OTA firmware updates.
 - **10 user presets** – store CC mappings for faders and encoder, MIDI channel per preset.
+- **MidiShip Link Host plug-in (AU/VST3)** – load any synth inside the plug-in and bind its parameters directly to the motorized faders: faders write track automation, and the motors follow the synth's knobs, automation and presets. Works in Logic Pro, Cubase, REAPER and other hosts; download it from [MidiShip Link Host releases](https://github.com/MidiShip/midiship-link-host/releases).
 - **Service Menu** – calibration, preset reset, Wi‑Fi reset, system flags (HUI Ping, 14-bit CC, Send All CC, Read CC, Identity Reply), Vegas demo mode.
 
 Perfect for studio production, live performance, and DAW control.
@@ -32,7 +33,7 @@ Perfect for studio production, live performance, and DAW control.
 2. Open the web interface and click **Firmware Update**.
 3. Select the downloaded firmware file (`.bin`). The update starts automatically.
 4. Wait for the progress bar to complete. The controller will reboot with the new firmware.
-5. **When updating from 1.4 or earlier, run Calibrate all once** (Service menu → Calibrate all, or the Calibration page in the web interface).
+5. **Updating from 1.5 or earlier: run Calibrate all once** (Service menu → Calibrate all, or the Calibration page in the web interface).
 
 > ⚠️ **Important:** ensure a stable connection to your access point. Do not power off or disconnect USB during the update!
 
@@ -64,6 +65,7 @@ MidiShip-M — профессиональный моторизированный
 - **USB‑C MIDI class‑compliant** – подключается без драйверов к macOS, Windows, Linux.
 - **Встроенный Wi‑Fi и веб‑интерфейс** – настройка пресетов и системных опций из любого браузера, калибровка, OTA‑обновление прошивки.
 - **10 пользовательских пресетов** – сохранение назначений CC для фейдеров и энкодера, MIDI‑канал для каждого пресета.
+- **Плагин MidiShip Link Host (AU/VST3)** – внутрь плагина загружается любой синтезатор, а его параметры привязываются к моторным фейдерам напрямую: фейдеры пишут автоматику трека, а моторы следуют за ручками, автоматикой и пресетами синтезатора. Работает в Logic Pro, Cubase, REAPER и других программах; скачать — на странице [MidiShip Link Host](https://github.com/MidiShip/midiship-link-host/releases).
 - **Сервисное меню** – калибровка, сброс пресетов, сброс Wi‑Fi, системные флаги (HUI Ping, 14-bit CC, Send All CC, Read CC, Identity Reply), демо-режим Vegas.
 
 Идеально для студийной работы, живых выступлений и управления DAW.
@@ -74,7 +76,7 @@ MidiShip-M — профессиональный моторизированный
 2. Зайдите на страницу управления и нажмите **Firmware Update**.
 3. Выберите скачанный файл прошивки (`.bin`). Прошивка начнётся автоматически.
 4. Дождитесь завершения (индикатор прогресса). Контроллер перезагрузится с новой прошивкой.
-5. **При обновлении с версии 1.4 и более ранних один раз выполните Calibrate all** (сервисное меню → Calibrate all или страница Calibration в веб-интерфейсе).
+5. **При обновлении с 1.5 и более ранних один раз выполните Calibrate all** (сервисное меню → Calibrate all или страница Calibration в веб-интерфейсе).
 
 > ⚠️ **Важно:** у вас должна быть стабильная связь с вашей точкой доступа. Не выключайте питание и не отключайте USB во время обновления!
 
