@@ -4,7 +4,7 @@ The firmware uses libraries under the GNU LGPL (for example **arduinoWebSockets*
 replace or modify them, the application itself is supplied as a compiled object file `main.cpp.o`.
 You can link it with your own versions of the LGPL libraries and get a working firmware image.
 
-## Build environment used for v1.5
+## Build environment used for v1.7
 
 | Component | Version |
 |---|---|
@@ -15,6 +15,9 @@ You can link it with your own versions of the LGPL libraries and get a working f
 
 Libraries (in `lib/`): ADS1115, ArduinoJson 7.4.3, EncButton 3.7.4, GyverIO 1.3.14, GyverOLED 1.6.4,
 MIDIUSB_ESP32 0.0.1, WebSockets 2.7.2, arduino_midi_library 5.0.2.
+
+MIDIUSB_ESP32 is patched so that the USB MIDI ports are named "MidiShip-M" (Windows shows them as MidiShip-M In/Out):
+replace `lib/MIDIUSB_ESP32/src/MIDIUSB_ESP32.cpp` with the file from `lib_patches/` in this release.
 
 ## Steps
 
